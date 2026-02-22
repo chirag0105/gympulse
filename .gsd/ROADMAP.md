@@ -18,16 +18,18 @@
 
 ### Phase 1: Project Foundation & Authentication
 **Status**: ⬜ Not Started
-**Objective**: Set up the monorepo, database schema, Express API, React app shell, and Google SSO authentication with role-based access control.
+**Objective**: Set up the monorepo, full database schema, Express API with Sequelize ORM, React app shell, email/password authentication with role-based access control, and base design system.
 **Requirements**: REQ-01, REQ-02, REQ-19, REQ-20, REQ-22, REQ-23, REQ-24
 **Deliverables**:
 - Monorepo structure (client/ + server/)
-- MySQL database schema (all tables)
-- Express.js API boilerplate with middleware
+- Full MySQL database schema (all tables — designed upfront)
+- Express.js API with Sequelize ORM, middleware, migrations
 - React + Vite app shell with routing
-- Google OAuth 2.0 login/logout flow
+- Email/password registration & login (JWT sessions)
 - Role-based access (Super Admin, PT, Client)
-- Base UI design system (colors, typography, layout components)
+- Landing page with value proposition + login/register CTA
+- Full base UI component library (buttons, cards, inputs, modals, tables, nav, sidebar)
+- Design system: calm blue/green palette, Inter font, layout tokens
 
 ### Phase 2: Exercise Library & Workout Builder
 **Status**: ⬜ Not Started
@@ -64,11 +66,12 @@
 
 ### Phase 5: Super Admin, Notifications & Polish
 **Status**: ⬜ Not Started
-**Objective**: Build the super admin panel, in-app notification system, and finalize UX polish, testing, and deployment documentation.
-**Requirements**: REQ-17, REQ-18, REQ-21, REQ-24
+**Objective**: Build the super admin panel, in-app notification system, integrate Google SSO, and finalize UX polish, testing, and deployment documentation.
+**Requirements**: REQ-01, REQ-17, REQ-18, REQ-21, REQ-24
 **Deliverables**:
 - Super admin dashboard (manage PTs, clients, exercises, settings)
 - In-app notification system (bell icon with notification list)
+- Google SSO integration (alongside existing email/password auth)
 - UI polish: animations, responsive design, motivating visuals
 - Deployment guide (GitHub → Hostinger)
 - Google OAuth setup documentation

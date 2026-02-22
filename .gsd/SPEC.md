@@ -59,8 +59,10 @@ GymPulse is a gym-focused web application that empowers personal trainers (PTs) 
 |-------|-----------|-----------|
 | **Frontend** | React + Vite | Fast dev experience, Hostinger supported |
 | **Backend** | Express.js | Hostinger supported, lightweight, API-first |
+| **ORM** | Sequelize | Full ORM with migrations, model associations |
 | **Database** | MySQL | Hostinger managed hosting, relational data model |
-| **Auth** | Passport.js + Google OAuth 2.0 | Google SSO, role-based access |
+| **Auth (Phase 1)** | bcrypt + JWT | Email/password registration & login |
+| **Auth (Phase 5)** | Passport.js + Google OAuth 2.0 | Google SSO added later |
 | **Image Storage** | Cloudinary (deferred) | Progress photos — "Coming Soon" in v1 |
 | **Deployment** | GitHub → Hostinger auto-deploy | Single repo, push-to-deploy |
 
@@ -97,10 +99,11 @@ gympulse/
 - **Database**: MySQL — included with Hostinger plan
 - **Client Limit**: Max 5 clients per PT (initially, adjustable by Super Admin)
 - **Image Storage**: Cloudinary free tier (25GB, 25K transformations/month)
-- **Auth**: Google SSO only (no email/password registration)
+- **Auth (v1)**: Email/password registration & login (JWT). Google SSO added in Phase 5
 - **Deployment**: GitHub repo → Hostinger auto-deploy
 - **Browser**: Modern browsers (Chrome, Firefox, Safari, Edge)
 - **Future-proofing**: API-first design to support a future mobile app
+- **ORM**: Sequelize with migrations for schema management
 
 ## Design Direction
 
