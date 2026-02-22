@@ -43,7 +43,7 @@ async function createSuperAdmin() {
 
         await sequelize.close();
     } catch (error) {
-        console.error('❌ Failed to create super admin:', error.message);
+        console.error('❌ Failed to create super admin:', error);
         process.exit(1);
     }
 }

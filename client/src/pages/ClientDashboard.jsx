@@ -1,4 +1,6 @@
+import React from 'react';
 import { Card } from '../components/ui';
+import WeeklyCalendar from '../components/calendar/WeeklyCalendar';
 import './DashboardPlaceholder.css';
 
 function ClientDashboard() {
@@ -54,14 +56,10 @@ function ClientDashboard() {
                     </Card.Body>
                 </Card>
             </div>
-            <Card>
-                <Card.Header><h3>Today's Schedule</h3></Card.Header>
-                <Card.Body>
-                    <p style={{ color: 'var(--color-text-secondary)' }}>
-                        No workouts scheduled for today. Check back later!
-                    </p>
-                </Card.Body>
-            </Card>
+
+            <div style={{ marginTop: '2rem' }}>
+                <WeeklyCalendar role="client" />
+            </div>
         </div>
     );
 }

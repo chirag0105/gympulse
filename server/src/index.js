@@ -6,18 +6,20 @@ const path = require('path');
 const env = require('./config/env');
 const errorHandler = require('./middleware/errorHandler');
 const notFound = require('./middleware/notFound');
+const passport = require('./config/passport');
 
 const app = express();
 
-// Security & parsing middleware
-app.use(helmet({ contentSecurityPolicy: false }));
+// Security and utility middleware
+app.use(helmet());
 app.use(cors({
-    origin: env.NODE_ENV === 'development' ? 'http://localhost:3000' : true,
+    origin: env.CORS_ORIGIN,
     credentials: true,
 }));
-app.use(morgan(env.NODE_ENV === 'development' ? 'dev' : 'combined'));
-app.use(express.json({ limit: '10mb' }));
+app.use(morgan('dev'));
+app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(passport.initialize());
 
 // API routes
 app.get('/api/health', (req, res) => {
@@ -33,6 +35,14 @@ app.get('/api/health', (req, res) => {
 
 // API routes
 app.use('/api/auth', require('./routes/auth'));
+app.use('/api/exercises', require('./routes/exercises'));
+app.use('/api/workouts', require('./routes/workouts'));
+app.use('/api/pt-clients', require('./routes/ptClients'));
+app.use('/api/schedules', require('./routes/schedules'));
+app.use('/api/logs', require('./routes/workoutLogs'));
+app.use('/api/measurements', require('./routes/measurements'));
+app.use('/api/admin', require('./routes/admin'));
+app.use('/api/notifications', require('./routes/notifications').router);
 
 // Serve React static files in production
 if (env.NODE_ENV === 'production') {

@@ -163,6 +163,18 @@ function Register() {
                     >
                         {isSubmitting ? 'Creating Account...' : 'Create Account'}
                     </button>
+
+                    <div className="auth-divider">
+                        <span>OR</span>
+                    </div>
+
+                    <button
+                        type="button"
+                        className="auth-google"
+                        onClick={() => window.location.href = `${import.meta.env.VITE_API_URL || 'http://localhost:5000/api'}/auth/google`}
+                    >
+                        Continue with Google
+                    </button>
                 </form>
 
                 <p className="auth-switch">

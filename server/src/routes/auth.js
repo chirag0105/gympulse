@@ -42,4 +42,27 @@ router.post(
 // GET /api/auth/me (protected)
 router.get('/me', auth, getMe);
 
+// Google SSO Routes
+const passport = require('passport');
+const { generateToken } = require('../utils/jwt');
+
+// Trigger Google OAuth flow
+router.get('/google',
+    passport.authenticate('google', { scope: ['profile', 'email'] })
+);
+
+// Google OAuth callback
+router.get('/google/callback',
+    passport.authenticate('google', { session: false, failureRedirect: '/login?error=true' }),
+    (req, res) => {
+        // Successful authentication, generate token
+        const token = generateToken(req.user);
+
+        // Redirect back to frontend with token in URL 
+        // In a real app, perhaps use a better method like httpOnly cookie for token delivery,
+        // but passing it back via frontend route handler is solid for our scope
+        res.redirect(`${process.env.CORS_ORIGIN}/auth/success?token=${token}`);
+    }
+);
+
 module.exports = router;

@@ -13,6 +13,11 @@ import PtDashboard from './pages/PtDashboard';
 import ClientDashboard from './pages/ClientDashboard';
 import AdminDashboard from './pages/AdminDashboard';
 import NotFound from './pages/NotFound';
+import ExerciseLibrary from './pages/ExerciseLibrary';
+import WorkoutBuilder from './pages/WorkoutBuilder';
+import ActiveWorkout from './pages/ActiveWorkout';
+import ProgressTracking from './pages/ProgressTracking';
+import AuthSuccess from './pages/AuthSuccess';
 
 // Redirect authenticated users away from auth pages
 function AuthRedirect({ children }) {
@@ -62,6 +67,16 @@ function App() {
                                 </ProtectedRoute>
                             }
                         >
+                            {/* Shared Protected Routes */}
+                            <Route
+                                path="/exercises"
+                                element={
+                                    <RoleRoute roles={['pt', 'client', 'super_admin']}>
+                                        <ExerciseLibrary />
+                                    </RoleRoute>
+                                }
+                            />
+
                             {/* PT routes */}
                             <Route
                                 path="/pt/dashboard"
@@ -82,16 +97,24 @@ function App() {
                             <Route
                                 path="/pt/workouts"
                                 element={
-                                    <RoleRoute roles={['pt']}>
+                                    <RoleRoute roles={['pt', 'super_admin']}>
                                         <PtDashboard />
                                     </RoleRoute>
                                 }
                             />
                             <Route
-                                path="/pt/exercises"
+                                path="/pt/workouts/new"
                                 element={
-                                    <RoleRoute roles={['pt']}>
-                                        <PtDashboard />
+                                    <RoleRoute roles={['pt', 'super_admin']}>
+                                        <WorkoutBuilder />
+                                    </RoleRoute>
+                                }
+                            />
+                            <Route
+                                path="/pt/workouts/:id/edit"
+                                element={
+                                    <RoleRoute roles={['pt', 'super_admin']}>
+                                        <WorkoutBuilder />
                                     </RoleRoute>
                                 }
                             />
@@ -106,6 +129,14 @@ function App() {
                                 }
                             />
                             <Route
+                                path="/workouts/:scheduledId/start"
+                                element={
+                                    <RoleRoute roles={['client']}>
+                                        <ActiveWorkout />
+                                    </RoleRoute>
+                                }
+                            />
+                            <Route
                                 path="/workouts"
                                 element={
                                     <RoleRoute roles={['client']}>
@@ -116,16 +147,8 @@ function App() {
                             <Route
                                 path="/progress"
                                 element={
-                                    <RoleRoute roles={['client']}>
-                                        <ClientDashboard />
-                                    </RoleRoute>
-                                }
-                            />
-                            <Route
-                                path="/measurements"
-                                element={
-                                    <RoleRoute roles={['client']}>
-                                        <ClientDashboard />
+                                    <RoleRoute roles={['client', 'pt']}>
+                                        <ProgressTracking />
                                     </RoleRoute>
                                 }
                             />
