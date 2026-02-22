@@ -1,0 +1,17 @@
+{
+    "name": "gympulse",
+    "version": "1.0.0",
+    "description": "GymPulse — The all-in-one platform for personal trainers and their clients",
+    "private": true,
+    "scripts": {
+        "dev:client": "cd client && npm run dev",
+        "dev:server": "cd server && npm run dev",
+        "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+        "build": "cd client && npm run build",
+        "start": "cd server && node src/index.js",
+        "install:all": "cd client && npm install && cd ../server && npm install"
+    },
+    "devDependencies": {
+        "concurrently": "^9.1.2"
+    }
+}
