@@ -31,8 +31,8 @@ app.get('/api/health', (req, res) => {
     });
 });
 
-// Mount API routes here (added in Plan 1.3)
-// app.use('/api/auth', require('./routes/auth'));
+// API routes
+app.use('/api/auth', require('./routes/auth'));
 
 // Serve React static files in production
 if (env.NODE_ENV === 'production') {
